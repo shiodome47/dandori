@@ -120,3 +120,36 @@ export function formatText(d: Dandori): string {
   })
   return out.join('\n') + '\n'
 }
+
+/** 文の一部。url があれば、そこはリンク */
+export type TextPart = { text: string; url?: string }
+
+const URL_RE = /https?:\/\/[!-~]+/g
+const TAIL = /[.,;:!?'"]$/
+const PAIRS: Record<string, string> = { ')': '(', ']': '[', '}': '{', '>': '<' }
+
+/**
+ * 文の中の URL（http:// と https:// で始まるもの）を見つけて、文を分ける。
+ * 日本語の文字やすき間で、URL は終わる。終わりの「.」「,」や、相手のいない「)」は、URL に入れない。
+ */
+export function splitLinks(text: string): TextPart[] {
+  const out: TextPart[] = []
+  let at = 0
+  for (const m of text.matchAll(URL_RE)) {
+    let url = m[0]
+    for (;;) {
+      const last = url[url.length - 1]
+      const open = PAIRS[last]
+      if (TAIL.test(url)) url = url.slice(0, -1)
+      else if (open && url.split(last).length > url.split(open).length) url = url.slice(0, -1)
+      else break
+    }
+    if (!/^https?:\/\/[^/?#]/.test(url)) continue
+    const start = m.index!
+    if (start > at) out.push({ text: text.slice(at, start) })
+    out.push({ text: url, url })
+    at = start + url.length
+  }
+  if (at < text.length || out.length === 0) out.push({ text: text.slice(at) })
+  return out
+}

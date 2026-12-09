@@ -1,6 +1,6 @@
 {
   "name": "@shiodome47/dandori",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "だんどり: くり返す作業の手順を、1) から順にたどる部品。計算（画面なし）と、見る・やる表、書く表、一覧の表、文章から作る、A4 の印刷、コピーのボタン付きのコマンド",
   "keywords": [
     "checklist",

@@ -5,7 +5,7 @@ import {
 } from '../core'
 import { CommandBox } from './Command'
 import { mergeLabels, type Labels } from './labels'
-import { Root, useChange, type Theme } from './shared'
+import { LinkedText, Root, useChange, type Theme } from './shared'
 
 /** 手順の見せ方。table は、表のように詰めて並べる。large は、1 つずつ大きく */
 export type RunView = 'table' | 'large'
@@ -163,7 +163,7 @@ export function DandoriRun(props: DandoriRunProps) {
       {memo && (
         <aside className="dd-memo">
           <b>{L.lastMemo(L.shortDay(memo.finishedAt))}</b>
-          <p>{memo.memo}</p>
+          <p><LinkedText text={memo.memo} /></p>
         </aside>
       )}
 
@@ -172,7 +172,7 @@ export function DandoriRun(props: DandoriRunProps) {
           <h2>{L.prep}</h2>
           <ul>
             {prep.map((x, i) => (
-              <li key={i}>{x}</li>
+              <li key={i}><LinkedText text={x} /></li>
             ))}
           </ul>
         </section>
@@ -202,18 +202,18 @@ export function DandoriRun(props: DandoriRunProps) {
                   ref={current ? nextRef : undefined}
                   data-done={done ? '' : undefined}
                   data-current={current ? '' : undefined}
-                  onClick={(e) => !(e.target as HTMLElement).closest('input, .dd-cmd') && toggle(s.id)}
+                  onClick={(e) => !(e.target as HTMLElement).closest('input, a, .dd-cmd') && toggle(s.id)}
                 >
                   <td className="dd-c-check">
                     <input type="checkbox" checked={done} aria-label={L.markDone(i + 1)} onChange={() => toggle(s.id)} />
                   </td>
                   <td className="dd-c-num">{i + 1}</td>
                   <td className="dd-c-text">
-                    {s.text}
+                    <LinkedText text={s.text} />
                     {s.cmd && <CommandBox text={s.cmd} labels={props.labels} />}
-                    {s.note && <span className="dd-note">{s.note}</span>}
+                    {s.note && <span className="dd-note"><LinkedText text={s.note} /></span>}
                   </td>
-                  {hasNotes && <td className="dd-c-note">{s.note}</td>}
+                  {hasNotes && <td className="dd-c-note">{s.note && <LinkedText text={s.note} />}</td>}
                 </tr>
               )
             })}
@@ -230,8 +230,8 @@ export function DandoriRun(props: DandoriRunProps) {
                   <input type="checkbox" checked={done} onChange={() => toggle(s.id)} />
                   <span className="dd-num">{i + 1})</span>
                   <span className="dd-body">
-                    <span className="dd-text">{s.text}</span>
-                    {s.note && <span className="dd-note">{s.note}</span>}
+                    <span className="dd-text"><LinkedText text={s.text} /></span>
+                    {s.note && <span className="dd-note"><LinkedText text={s.note} /></span>}
                   </span>
                 </label>
                 {s.cmd && <CommandBox text={s.cmd} labels={props.labels} />}
@@ -274,7 +274,7 @@ export function DandoriRun(props: DandoriRunProps) {
                 <span className="dd-count">
                   {r.done.length}/{r.total ?? r.done.length}
                 </span>
-                <span className="dd-what">{r.memo}</span>
+                <span className="dd-what">{r.memo && <LinkedText text={r.memo} />}</span>
                 <button
                   type="button"
                   className="dd-x"

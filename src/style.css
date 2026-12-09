@@ -1400,3 +1400,14 @@
     box-shadow: none;
   }
 }
+
+/* 文の中のリンク（https://…） */
+.dandori .dd-link {
+  color: var(--dd-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.dandori [data-done] .dd-link {
+  color: inherit;
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   activeRun, addItem, addStep, cancelRun, duplicateItem, emptyBook, exportBook, finishRun, formatText, history, importBook,
   isBlank, lastMemo, linesToSteps, mergeBooks, moveStep, newDandori, nextStep, parseBook, parseText, placeItems, progress, pruneBlank,
-  removeItem, removeRun, removeStep, searchItems, sortItems, setPrep, startRun, stepsOf, stripNumber, toggleStep, updateStep,
+  removeItem, removeRun, removeStep, searchItems, sortItems, setPrep, splitLinks, startRun, stepsOf, stripNumber, toggleStep, updateStep,
 } from './index'
 
 const now = new Date(2026, 11, 8, 10, 0, 0)
@@ -242,5 +242,28 @@ describe('2 つの端末を合わせる', () => {
     const cut = { ...done, items: done.items.map((d) => (d.id === x.id ? removeRun(d, d.runs[0].id) : d)) }
     expect(mergeBooks(copy(done), cut).items.find((d) => d.id === x.id)!.runs).toHaveLength(0)
     expect(parseBook(exportBook(cut))).toEqual(cut)
+  })
+})
+
+describe('splitLinks', () => {
+  it('URL が無ければ、そのまま 1 つ', () => {
+    expect(splitLinks('ふたを開ける')).toEqual([{ text: 'ふたを開ける' }])
+    expect(splitLinks('')).toEqual([{ text: '' }])
+  })
+  it('文の中の URL を分ける。日本語の文字で終わる', () => {
+    expect(splitLinks('まず https://example.com/a?b=1#c を開く')).toEqual([
+      { text: 'まず ' },
+      { text: 'https://example.com/a?b=1#c', url: 'https://example.com/a?b=1#c' },
+      { text: ' を開く' },
+    ])
+    expect(splitLinks('https://example.com/aを開く')[0]).toEqual({ text: 'https://example.com/a', url: 'https://example.com/a' })
+  })
+  it('終わりの点や、相手のいないかっこは、URL に入れない', () => {
+    expect(splitLinks('(https://example.com/a).')[1].url).toBe('https://example.com/a')
+    expect(splitLinks('https://example.com/a_(b)')[0].url).toBe('https://example.com/a_(b)')
+    expect(splitLinks('https://example.com/a, https://example.com/b').filter((p) => p.url).length).toBe(2)
+  })
+  it('http と https だけ。中身の無いものは、リンクにしない', () => {
+    expect(splitLinks('javascript:alert(1) ftp://example.com https://')).toEqual([{ text: 'javascript:alert(1) ftp://example.com https://' }])
   })
 })
