@@ -20,7 +20,7 @@
    npm run build
    ```
 
-   `dist/core/` に `index.js`・`index.d.ts` ができていれば OK。
+   `dist/` に `index.js`・`core/index.js`・`editor/index.js`・`style.css` ができていれば OK。
 
 3. **npm に入るファイルを見る**（実際には公開しない「ためし」）
 

@@ -1,0 +1,1402 @@
+/*
+ * @shiodome47/dandori の見た目。
+ * - 部品のいちばん外の枠に `.dandori` が付く。色の変数（--dd-…）は、そこで決める
+ * - 中の名前は、すべて `dd-` で始まる（アプリの CSS とぶつからないように）
+ */
+
+.dandori {
+  --dd-bg: #f6f4ee;
+  --dd-paper: #fffefb;
+  --dd-ink: #2a2926;
+  --dd-sub: #6b6860;
+  --dd-line: #dcd8cd;
+  --dd-accent: #2f5d8a;
+  --dd-accent-ink: #fff;
+  --dd-accent-soft: #e6eef6;
+  --dd-done: #3b8a62;
+  --dd-warm: #c9621c;
+  --dd-warm-soft: #fbefe2;
+  --dd-danger: #b3372f;
+  --dd-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 14px rgb(0 0 0 / 0.05);
+  --dd-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* 下の「できた」の帯の、中身の幅 */
+  --dd-bar-width: 688px;
+  color: var(--dd-ink);
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dandori:not([data-theme='light']) {
+    --dd-bg: #1d1c1a;
+    --dd-paper: #282724;
+    --dd-ink: #eceae4;
+    --dd-sub: #a5a197;
+    --dd-line: #45433e;
+    --dd-accent: #7fb0de;
+    --dd-accent-ink: #10202e;
+    --dd-accent-soft: #2a3947;
+    --dd-done: #6cc095;
+    --dd-warm: #eda264;
+    --dd-warm-soft: #3b3027;
+    --dd-danger: #ee8078;
+    --dd-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+}
+
+.dandori[data-theme='dark'] {
+  --dd-bg: #1d1c1a;
+  --dd-paper: #282724;
+  --dd-ink: #eceae4;
+  --dd-sub: #a5a197;
+  --dd-line: #45433e;
+  --dd-accent: #7fb0de;
+  --dd-accent-ink: #10202e;
+  --dd-accent-soft: #2a3947;
+  --dd-done: #6cc095;
+  --dd-warm: #eda264;
+  --dd-warm-soft: #3b3027;
+  --dd-danger: #ee8078;
+  --dd-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+.dandori,
+.dandori *,
+.dandori *::before,
+.dandori *::after {
+  box-sizing: border-box;
+}
+
+:where(.dandori) h1,
+:where(.dandori) h2,
+:where(.dandori) p {
+  margin: 0;
+}
+
+:where(.dandori) button,
+:where(.dandori) input,
+:where(.dandori) textarea,
+:where(.dandori) select {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.dandori) textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+}
+
+:where(.dandori) :focus-visible {
+  outline: 2px solid var(--dd-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 共通 ---------- */
+
+.dd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+.dd-top-lead {
+  min-width: 0;
+}
+
+.dd-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dd-hint,
+.dd-meta {
+  color: var(--dd-sub);
+  font-size: 0.9rem;
+}
+
+.dd-empty {
+  color: var(--dd-sub);
+  padding: 28px 0;
+}
+
+.dd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--dd-line);
+  border-radius: 10px;
+  background: var(--dd-paper);
+  color: var(--dd-ink);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dd-btn.dd-primary {
+  border-color: var(--dd-accent);
+  background: var(--dd-accent);
+  color: var(--dd-accent-ink);
+  font-weight: 600;
+}
+
+.dd-btn.dd-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--dd-accent);
+  padding: 8px 10px;
+}
+
+.dd-btn.dd-big {
+  min-height: 56px;
+  padding: 10px 26px;
+  font-size: 1.15rem;
+  border-radius: 14px;
+}
+
+.dd-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dd-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dd-accent) !important;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dd-x {
+  border: 0;
+  background: none;
+  color: var(--dd-sub) !important;
+  cursor: pointer;
+  width: 36px;
+  height: 40px;
+  font-size: 1.2rem;
+  border-radius: 6px;
+  flex: none;
+}
+
+.dd-x:hover {
+  color: var(--dd-danger) !important;
+}
+
+.dd-badge {
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--dd-warm-soft);
+  color: var(--dd-warm);
+  font-weight: 600;
+}
+
+/* ---------- 表（見る・一覧・文章から作る、で使う） ---------- */
+
+.dd-grid {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  background: var(--dd-paper);
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.dd-grid th,
+.dd-grid td {
+  border: 1px solid var(--dd-line);
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dd-grid th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--dd-line) 45%, var(--dd-paper));
+  color: var(--dd-sub);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dd-grid tbody tr {
+  cursor: pointer;
+  scroll-margin: 120px 0;
+}
+
+.dd-grid tbody tr:hover {
+  background: color-mix(in srgb, var(--dd-accent-soft) 45%, var(--dd-paper));
+}
+
+.dd-grid .dd-c-check {
+  width: 36px;
+  padding: 4px 0;
+  text-align: center;
+}
+
+.dd-grid .dd-c-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--dd-done);
+}
+
+.dd-grid .dd-c-num {
+  width: 40px;
+  text-align: right;
+  color: var(--dd-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-grid .dd-c-text {
+  overflow-wrap: anywhere;
+}
+
+.dd-grid .dd-c-note {
+  width: 34%;
+  color: var(--dd-sub);
+  font-size: 0.86rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 広い画面では、補足は右の列に。せまい画面では、手順の下に */
+.dd-grid .dd-c-text .dd-note {
+  display: none;
+  color: var(--dd-sub);
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .dd-grid .dd-c-note {
+    display: none;
+  }
+
+  /* inline-block にすると、済みの取り消し線が、補足には掛からない */
+  .dd-grid .dd-c-text .dd-note {
+    display: inline-block;
+    width: 100%;
+  }
+}
+
+.dd-grid tr[data-done] .dd-c-text,
+.dd-grid tr[data-done] .dd-c-note {
+  color: var(--dd-sub);
+}
+
+.dd-grid tr[data-done] .dd-c-text {
+  text-decoration: line-through;
+}
+
+.dd-grid tr[data-current] {
+  background: var(--dd-accent-soft);
+}
+
+.dd-grid tr[data-current] td {
+  border-top: 2px solid var(--dd-accent);
+  border-bottom: 2px solid var(--dd-accent);
+}
+
+.dd-grid tr[data-current] .dd-c-text {
+  font-weight: 600;
+}
+
+.dd-grid tr[data-current] .dd-c-num {
+  color: var(--dd-accent);
+  font-weight: 600;
+}
+
+/* ---------- コマンド（コピーのボタン付き） ---------- */
+
+.dd-cmd {
+  /* inline-flex にすると、済みの取り消し線が、コマンドには掛からない */
+  display: inline-flex;
+  width: 100%;
+  vertical-align: top;
+  align-items: stretch;
+  margin: 4px 0 2px;
+  border: 1px solid var(--dd-line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--dd-line) 30%, var(--dd-paper));
+  overflow: hidden;
+  cursor: auto;
+  text-decoration: none;
+}
+
+.dd-cmd code,
+.dd-cmd-plain,
+.dd-sh-cmd,
+.dd-edit-steps .dd-cmd-input {
+  font-family: var(--dd-mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--dd-ink);
+}
+
+.dd-cmd code {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  user-select: all;
+}
+
+.dd-cmd-copy {
+  flex: none;
+  min-width: 5.6em;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid var(--dd-line);
+  background: var(--dd-paper);
+  color: var(--dd-accent) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.dd-cmd-copy:hover {
+  background: var(--dd-accent-soft);
+}
+
+.dd-cmd-copy[data-state='ok'] {
+  color: var(--dd-done) !important;
+}
+
+/* 済みにしても、コマンドには取り消し線を引かない（あとでまた打つことがある） */
+.dd-grid tr[data-done] .dd-cmd,
+.dd-steps li[data-done] .dd-cmd {
+  opacity: 0.6;
+}
+
+.dd-cmd-plain {
+  display: block;
+  margin-top: 3px;
+  padding: 3px 6px;
+  background: color-mix(in srgb, var(--dd-line) 30%, var(--dd-paper));
+  border-radius: 4px;
+}
+
+/* ---------- 見る・やる ---------- */
+
+.dd-run[data-bar='fixed'] {
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+.dd-title {
+  font-size: 1.6rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dd-meta {
+  margin-top: 4px;
+}
+
+.dd-memo {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--dd-warm-soft);
+  font-size: 0.95rem;
+}
+
+.dd-memo b {
+  color: var(--dd-warm);
+  font-size: 0.85rem;
+}
+
+.dd-memo p {
+  white-space: pre-wrap;
+}
+
+.dd-prep {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--dd-line);
+  border-radius: 12px;
+}
+
+.dd-prep h2 {
+  font-size: 0.85rem;
+  color: var(--dd-sub);
+}
+
+.dd-prep ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-prep li::before {
+  content: '・';
+  color: var(--dd-sub);
+}
+
+/* 表のときは、上のほうも詰める */
+.dd-run[data-view='table'] .dd-title {
+  font-size: 1.25rem;
+}
+
+.dd-run[data-view='table'] .dd-meta {
+  margin-top: 0;
+  font-size: 0.82rem;
+}
+
+.dd-run[data-view='table'] .dd-memo,
+.dd-run[data-view='table'] .dd-prep {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.dd-run[data-view='table'] .dd-prep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.dd-run[data-view='table'] .dd-prep ul {
+  margin: 0;
+}
+
+.dd-run[data-view='table'] .dd-memo b {
+  margin-right: 8px;
+}
+
+.dd-run[data-view='table'] .dd-memo p {
+  display: inline;
+}
+
+/* 大きく見る */
+.dd-steps {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-steps li {
+  border-radius: 12px;
+  border: 2px solid transparent;
+  scroll-margin: 120px 0;
+}
+
+.dd-steps li + li {
+  margin-top: 2px;
+}
+
+.dd-steps label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 10px;
+  cursor: pointer;
+}
+
+.dd-steps input {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 1px 0 0;
+  accent-color: var(--dd-done);
+}
+
+.dd-steps .dd-num {
+  flex: none;
+  min-width: 2em;
+  color: var(--dd-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-steps .dd-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dd-steps .dd-text {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.dd-steps .dd-note {
+  display: block;
+  color: var(--dd-sub);
+  font-size: 0.86rem;
+  white-space: pre-wrap;
+}
+
+.dd-steps li > .dd-cmd {
+  display: flex;
+  width: auto;
+  margin: 0 12px 10px 76px;
+}
+
+.dd-steps li[data-done] .dd-text {
+  color: var(--dd-sub);
+  text-decoration: line-through;
+}
+
+/* 次にやる手順を、大きく */
+.dd-steps li[data-current] {
+  border-color: var(--dd-accent);
+  background: var(--dd-accent-soft);
+  margin: 8px 0;
+}
+
+.dd-steps li[data-current] label {
+  padding: 16px 10px;
+}
+
+.dd-steps li[data-current] .dd-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dd-steps li[data-current] .dd-num {
+  color: var(--dd-accent);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.dd-steps li[data-current] input {
+  margin-top: 5px;
+}
+
+.dd-steps li[data-current] .dd-note {
+  font-size: 0.95rem;
+  color: var(--dd-ink);
+  margin-top: 4px;
+}
+
+/* 下の「できた」の帯 */
+.dd-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--dd-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--dd-line);
+}
+
+.dd-run[data-bar='fixed'] .dd-bar {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(16px, calc((100vw - var(--dd-bar-width)) / 2));
+  padding-right: max(16px, calc((100vw - var(--dd-bar-width)) / 2));
+}
+
+.dd-run[data-bar='sticky'] .dd-bar {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  margin-top: 16px;
+}
+
+.dd-bar-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dd-bar-count {
+  display: block;
+  color: var(--dd-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-bar-text {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dd-finish {
+  margin-top: 20px;
+  padding: 18px;
+  border: 2px solid var(--dd-done);
+  border-radius: 14px;
+  background: var(--dd-paper);
+}
+
+.dd-finish h2 {
+  font-size: 1.2rem;
+  color: var(--dd-done);
+  margin-bottom: 8px;
+}
+
+.dd-finish label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--dd-sub);
+  margin-bottom: 4px;
+}
+
+.dd-finish textarea,
+.dd-paste-input {
+  padding: 10px 12px;
+  border: 1px solid var(--dd-line);
+  border-radius: 10px;
+  background: var(--dd-paper);
+  overflow: auto !important;
+}
+
+.dd-history {
+  margin-top: 24px;
+  color: var(--dd-sub);
+  font-size: 0.9rem;
+}
+
+.dd-history summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.dd-history ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-history li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-top: 1px solid var(--dd-line);
+  padding: 2px 0;
+}
+
+.dd-history .dd-when,
+.dd-history .dd-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-history .dd-what {
+  flex: 1;
+  min-width: 0;
+  color: var(--dd-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dd-menu {
+  position: relative;
+}
+
+.dd-menu-back {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+}
+
+.dd-menu-list {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  right: 0;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--dd-paper);
+  border: 1px solid var(--dd-line);
+  border-radius: 12px;
+  box-shadow: var(--dd-shadow);
+}
+
+.dd-menu-list button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dd-menu-list button:hover {
+  background: var(--dd-accent-soft);
+}
+
+.dd-menu-list .dd-danger {
+  color: var(--dd-danger);
+}
+
+/* ---------- 一覧（表） ---------- */
+
+.dd-list-grid {
+  margin-top: 4px;
+}
+
+.dd-list-grid th {
+  padding: 0;
+}
+
+.dd-list-grid th.dd-c-state {
+  padding: 5px 8px;
+}
+
+.dd-th-sort {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dd-list-grid th[aria-sort] {
+  color: var(--dd-accent);
+}
+
+.dd-list-grid .dd-c-title {
+  overflow-wrap: anywhere;
+}
+
+.dd-list-grid .dd-c-title a,
+.dd-row-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dd-ink) !important;
+  font-weight: 600 !important;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dd-list-grid tr:hover .dd-c-title a,
+.dd-list-grid tr:hover .dd-row-open {
+  color: var(--dd-accent) !important;
+  text-decoration: underline;
+}
+
+.dd-list-grid .dd-c-state {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.dd-list-grid .dd-c-n {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-list-grid .dd-c-day {
+  width: 1%;
+  white-space: nowrap;
+  color: var(--dd-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-list-grid td {
+  vertical-align: middle;
+  padding: 7px 8px;
+}
+
+/* せまい画面では、題名・手順・前回だけ。「途中」は、題名の横に出す */
+.dd-badge-narrow {
+  display: none;
+  margin-left: 8px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .dd-list-grid .dd-c-wide {
+    display: none;
+  }
+
+  .dd-badge-narrow {
+    display: inline-block;
+  }
+}
+
+/* ---------- 文章から作る ---------- */
+
+.dd-paste-cols {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.dd-paste-cols > section {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .dd-paste-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.dd-paste-label {
+  margin: 0 0 4px !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dd-sub);
+}
+
+.dd-paste-input {
+  border-radius: 0;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+
+.dd-paste-cols .dd-grid {
+  margin-top: 0;
+}
+
+.dd-paste-cols .dd-grid tbody tr,
+.dd-paste-cols .dd-grid tbody tr:hover {
+  cursor: default;
+  background: none;
+}
+
+.dd-paste-head tbody th {
+  position: static;
+  width: 7.5em;
+}
+
+.dd-paste-head td {
+  height: 2em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dd-paste-steps thead th {
+  border-top: 0;
+}
+
+.dd-paste-empty td {
+  color: var(--dd-sub);
+}
+
+/* ---------- 書く・直す ---------- */
+
+.dd-field {
+  display: block;
+  margin-top: 8px;
+}
+
+.dd-field > span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--dd-sub);
+  margin-bottom: 4px;
+}
+
+.dd-field input,
+.dd-field textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--dd-line);
+  border-radius: 6px;
+  background: var(--dd-paper);
+}
+
+.dd-field .dd-title-input {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dd-field-date input {
+  width: auto;
+}
+
+.dd-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 12px;
+}
+
+.dd-field-row .dd-field:first-child {
+  flex: 1 1 320px;
+}
+
+.dd-edit-hint {
+  margin-top: 14px !important;
+  font-size: 0.82rem;
+}
+
+.dd-edit-head,
+.dd-edit-steps li {
+  display: grid;
+  grid-template-columns: 30px 40px minmax(0, 1fr) minmax(0, 34%) 34px;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: var(--dd-paper);
+  border: 1px solid var(--dd-line);
+  border-top: 0;
+}
+
+.dd-editor[data-cmd] .dd-edit-head,
+.dd-editor[data-cmd] .dd-edit-steps li {
+  grid-template-columns: 30px 40px minmax(0, 1fr) minmax(0, 30%) minmax(0, 22%) 34px;
+}
+
+.dd-edit-head {
+  margin-top: 6px;
+  border-top: 1px solid var(--dd-line);
+  background: color-mix(in srgb, var(--dd-line) 45%, var(--dd-paper));
+  color: var(--dd-sub);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.dd-edit-head span {
+  padding: 5px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dd-edit-head span + span,
+.dd-edit-steps li > * + * {
+  border-left: 1px solid var(--dd-line);
+}
+
+.dd-edit-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-edit-steps li[data-dragging] {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--dd-line);
+  box-shadow: var(--dd-shadow);
+}
+
+.dd-edit-head .dd-num,
+.dd-edit-steps .dd-num {
+  min-width: 0;
+  padding: 0 8px;
+  text-align: right;
+  color: var(--dd-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-edit-head .dd-num {
+  padding: 5px 8px;
+}
+
+.dd-edit-steps .dd-num {
+  line-height: 34px;
+  font-size: 0.94rem;
+}
+
+.dd-grip {
+  border: 0;
+  background: none;
+  color: var(--dd-sub) !important;
+  cursor: grab;
+  touch-action: none;
+  letter-spacing: -2px;
+  padding: 0;
+}
+
+.dd-edit-steps .dd-grip,
+.dd-edit-steps .dd-x {
+  width: auto;
+  height: auto;
+  min-height: 34px;
+  border-radius: 0;
+}
+
+/* 入力欄は、表のマスのように、枠なしで並べる。選んだマスに、色の枠 */
+.dd-edit-steps .dd-cell {
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.dd-edit-steps .dd-cell:focus {
+  outline: 2px solid var(--dd-accent);
+  outline-offset: -2px;
+  background: var(--dd-accent-soft);
+}
+
+.dd-edit-steps .dd-note-input {
+  color: var(--dd-sub);
+}
+
+.dd-edit-steps .dd-note-input:focus {
+  color: var(--dd-ink);
+}
+
+.dd-edit-steps .dd-cmd-input {
+  font-size: 16px;
+}
+
+/* 広い画面では、列に見出しがあるので、2 行目からの「補足」「コマンド」の字は出さない */
+@media (min-width: 641px) {
+  .dd-edit-steps li:not(:first-child) .dd-note-input::placeholder,
+  .dd-edit-steps li:not(:first-child) .dd-cmd-input::placeholder {
+    color: transparent;
+  }
+}
+
+/* せまい画面では、コマンド・補足を、手順の下の段に */
+@media (max-width: 640px) {
+  .dd-edit-head,
+  .dd-edit-steps li,
+  .dd-editor[data-cmd] .dd-edit-head,
+  .dd-editor[data-cmd] .dd-edit-steps li {
+    grid-template-columns: 30px 34px minmax(0, 1fr) 34px;
+  }
+
+  .dd-edit-head .dd-h-note,
+  .dd-edit-head .dd-h-cmd {
+    display: none;
+  }
+
+  .dd-edit-head .dd-num {
+    padding: 5px 2px;
+    text-align: center;
+    text-overflow: clip;
+  }
+
+  .dd-edit-steps .dd-grip,
+  .dd-edit-steps .dd-num,
+  .dd-edit-steps .dd-x {
+    grid-row: 1 / span 3;
+  }
+
+  .dd-edit-steps .dd-step-input {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .dd-edit-steps .dd-cmd-input {
+    grid-column: 3;
+    grid-row: 2;
+    min-height: 28px;
+    padding: 2px 8px 3px;
+    border-left: 1px solid var(--dd-line);
+  }
+
+  .dd-edit-steps .dd-note-input {
+    grid-column: 3;
+    grid-row: 2;
+    min-height: 28px;
+    padding: 2px 8px 5px;
+    border-left: 1px solid var(--dd-line);
+  }
+
+  .dd-editor[data-cmd] .dd-edit-steps .dd-note-input {
+    grid-row: 3;
+  }
+
+  .dd-edit-steps .dd-x {
+    grid-column: 4;
+  }
+}
+
+/* ---------- 印刷（A4 の紙） ---------- */
+
+.dd-print-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 6px 0 8px;
+  padding: 8px 14px 10px;
+  border: 1px solid var(--dd-line);
+  border-radius: 12px;
+}
+
+.dd-print-options legend {
+  font-size: 0.85rem;
+  color: var(--dd-sub);
+  padding: 0 6px;
+}
+
+.dd-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.dd-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--dd-accent);
+}
+
+.dd-check select {
+  min-height: 36px;
+  padding: 2px 8px;
+  border: 1px solid var(--dd-line);
+  border-radius: 8px;
+  background: var(--dd-paper);
+}
+
+.dd-ruler {
+  position: absolute;
+  visibility: hidden;
+  height: 100mm;
+  width: 1px;
+}
+
+.dd-sheet-wrap {
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.dd-sheet-scale {
+  width: 210mm;
+  transform-origin: top left;
+}
+
+/* 紙は、画面が暗い表示でも白 */
+.dd-sheet {
+  width: 210mm;
+  padding: 12mm;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+  line-height: 1.5;
+}
+
+.dd-sheet[data-binding] .dd-sheet-body {
+  padding-left: 10mm;
+}
+
+.dd-sh-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 0.3em;
+  border-bottom: 0.5mm solid #000;
+}
+
+.dd-sh-head h1 {
+  font-size: 1.55em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.dd-sh-head p {
+  flex: none;
+  font-size: 0.8em;
+}
+
+.dd-sh-date {
+  margin-top: 0.5em !important;
+  font-size: 0.85em;
+  text-align: right;
+}
+
+.dd-sheet h2 {
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.dd-sh-prep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1em 1em;
+  margin-top: 0.6em;
+  padding: 0.3em 0.6em;
+  border: 0.25mm solid #000;
+  break-inside: avoid;
+}
+
+.dd-sh-prep ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 1.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-sh-prep li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+}
+
+.dd-sheet .dd-box {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  margin-top: 0.28em;
+  border: 0.3mm solid #000;
+  border-radius: 0.4mm;
+}
+
+.dd-sh-table {
+  width: 100%;
+  margin-top: 0.6em;
+  border-collapse: collapse;
+  line-height: 1.4;
+}
+
+.dd-sh-table thead {
+  display: table-header-group;
+}
+
+.dd-sh-table th,
+.dd-sh-table td {
+  border: 0.25mm solid #000;
+  padding: 0.28em 0.5em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dd-sh-table th {
+  background: #e8e8e8;
+  font-size: 0.8em;
+  font-weight: 600;
+  white-space: nowrap;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.dd-sh-table tr {
+  break-inside: avoid;
+}
+
+.dd-sh-table .dd-c-check {
+  width: 2.2em;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+}
+
+.dd-sh-table .dd-c-check .dd-box {
+  display: inline-block;
+  margin: 0.2em 0 0;
+}
+
+.dd-sh-table .dd-c-num {
+  width: 2.6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-sh-table .dd-c-text {
+  overflow-wrap: anywhere;
+}
+
+.dd-sh-table .dd-c-note {
+  width: 34%;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 印刷では、枠で囲んだ等幅の字に */
+.dd-sh-cmd {
+  display: block;
+  margin-top: 0.25em;
+  padding: 0.15em 0.45em;
+  border: 0.5pt solid #888;
+  border-radius: 2pt;
+  font-size: 0.82em;
+  color: #000;
+}
+
+.dd-sh-memo {
+  margin-top: 0.7em;
+  padding: 0.3em 0.6em 0;
+  border: 0.25mm solid #000;
+  break-inside: avoid;
+}
+
+.dd-sh-memo .dd-line {
+  height: 1.9em;
+  border-bottom: 0.2mm dotted #777;
+}
+
+.dd-sh-memo .dd-line:last-child {
+  border-bottom: 0;
+}
+
+/* 印刷のあいだだけ出る紙（body のすぐ下に置かれる）。画面では出さない */
+.dd-print-root {
+  display: none;
+}
+
+@media print {
+  html:has(.dd-print-root),
+  html:has(.dd-print-root) body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  /* 紙のほかは、全部隠す（アプリの帯やメニューが、紙に入らないように） */
+  body:has(> .dd-print-root) > *:not(.dd-print-root) {
+    display: none !important;
+  }
+
+  .dd-print-root {
+    display: block;
+  }
+
+  .dd-print-root .dd-sheet {
+    width: auto;
+    padding: 0;
+    box-shadow: none;
+  }
+}
