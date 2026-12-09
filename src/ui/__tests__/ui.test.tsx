@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { history, newDandori, type Dandori, type Draft } from '../../core'
@@ -145,5 +146,20 @@ describe('<DandoriPrint>', () => {
     expect(onOptionsChange.mock.calls[0][0].memo).toBe(false)
     unmount()
     expect(document.body.querySelector('.dd-print-root')).toBeNull()
+  })
+})
+
+describe('文の中の URL', () => {
+  it('見る画面で、押せるリンクになる。押しても「できた」にはならない', () => {
+    const d = newDandori(now, { title: 'テスト', steps: [{ text: 'https://example.com/a を開く', note: '説明は https://example.com/b' }] })
+    const onChange = vi.fn()
+    render(<DandoriRun dandori={d} onChange={onChange} />)
+    const links = screen.getAllByRole('link', { name: 'https://example.com/a' })
+    expect(links[0].getAttribute('href')).toBe('https://example.com/a')
+    expect(links[0].getAttribute('target')).toBe('_blank')
+    expect(links[0].getAttribute('rel')).toContain('noopener')
+    fireEvent.click(links[0])
+    expect(onChange).not.toHaveBeenCalled()
+    expect(screen.getAllByRole('link', { name: 'https://example.com/b' }).length).toBeGreaterThan(0)
   })
 })
